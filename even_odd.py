@@ -20,11 +20,11 @@ def get_int() -> int:
     max_digits = sys.get_int_max_str_digits()
 
     while True:
-        input_str = input("Enter an integer: ")
+        user_input = input("Enter an integer: ")
         try:
-            return int(input_str)
+            return int(user_input)
         except ValueError:
-            cleaned_input = input_str.strip().lstrip("+-")
+            cleaned_input = user_input.strip().lstrip("+-")
             if cleaned_input.isdecimal() and len(cleaned_input) > max_digits:
                 print(
                     f"Integer is too large (max {max_digits} digits). "
@@ -60,10 +60,7 @@ def main() -> int:
             )
         return EXIT_ABORTED
 
-    if is_even(integer):
-        print("even")
-    else:
-        print("odd")
+    print("even" if is_even(integer) else "odd")
 
     return EXIT_SUCCESS
 

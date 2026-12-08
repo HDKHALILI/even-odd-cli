@@ -25,7 +25,11 @@ def get_int() -> int:
             return int(user_input)
         except ValueError:
             cleaned_input = user_input.strip().lstrip("+-")
-            if cleaned_input.isdecimal() and len(cleaned_input) > max_digits:
+            if (
+                max_digits > 0
+                and cleaned_input.isdecimal()
+                and len(cleaned_input) > max_digits
+            ):
                 print(
                     f"Integer is too large (max {max_digits} digits). "
                     "Please enter a smaller integer."
